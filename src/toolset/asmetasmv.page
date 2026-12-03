@@ -38,14 +38,23 @@ AsmetaSMV.jar</a></p>
 </h3>
 To run AsmetaSMV
 <pre>java -jar AsmetaSMV.jar [options...] file.asm
- -debug   : set log4j level to debug
- -en      : execute the NuSMV model after the mapping
- -kf      : keep the NuSMV file. To be used with the -en option enabled. If the -en option is not enabled, the option -kf is enabled by default.
- -log VAL : log4j configuration file
- -nc      : do not add the check on integer enum
- -ns      : do not simplify the boolean conditions in NuSMV code</pre>
+ -dcx           : disable computation of counterexamples (default: false)
+ -debug         : set log4j level to debug (default: false)
+ -en            : execute the NuSMV model after the translation (default: false)
+ -exit          : use system.exit at the end (default: false)
+ -kf            : keep the NuSMV file. To be used with the -en option enabled.
+                  If the -en option is not enabled, the option -kf is enabled
+                  by default. (default: false)
+ -log VAL       : log4j configuration file
+ -nc            : do not add the check on integer enum (default: false)
+ -ns            : do not simplify the boolean conditions in NuSMV code
+                  (default: false)
+ -nusmvpath VAL : nusmv path
+ -xm            : use NuXMV instead of NuSMV (default: false)
+ -xt            : use NuXMV with time functions (default: false)
 
-
+  Example: java -jar AsmetaSMV.jar -dcx -debug -en -exit -kf -log VAL -nc -ns -nusmvpath VAL -xm -xt file.asm
+</pre>
 ## Paper
 P. Arcaini, A. Gargantini, E. Riccobene. AsmetaSMV: A Way to Link High-Level ASM Models to Low-Level NuSMV Specifications, in 2nd International Conference on Abstract State Machines, Alloy, B and Z (ABZ 2010), Orford, QC, Canada, February 22-25, 2010 [doi](http://dx.doi.org/10.1007/978-3-642-11811-1_6)
 
